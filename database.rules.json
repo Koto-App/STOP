@@ -4,9 +4,9 @@
     ".write": false,
     "stop_terrorists": {
       "reports": {
-        ".read": "auth != null && auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА'",
+        ".read": "auth != null && auth.uid == 'XwhIZU7DLGYGHd2S21e9lx91a0z1'",
         "$reportId": {
-          ".write": "auth != null && ((!data.exists() && newData.child('submitterUid').val() == auth.uid) || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && data.exists() && newData.child('submitterUid').val() == data.child('submitterUid').val()))",
+          ".write": "auth != null && ((!data.exists() && newData.child('submitterUid').val() == auth.uid) || (auth.uid == 'XwhIZU7DLGYGHd2S21e9lx91a0z1' && data.exists() && newData.child('submitterUid').val() == data.child('submitterUid').val()))",
           ".validate": "newData.hasChildren(['category','description','status','createdAt','submitterUid'])",
           "category": {
             ".validate": "newData.isString() && newData.val().length <= 80"
@@ -24,10 +24,10 @@
             ".validate": "newData.isNumber()"
           },
           "submitterUid": {
-            ".validate": "newData.isString() && (newData.val() == auth.uid || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && data.exists() && newData.val() == data.val()))"
+            ".validate": "newData.isString() && (newData.val() == auth.uid || (auth.uid == 'XwhIZU7DLGYGHd2S21e9lx91a0z1' && data.exists() && newData.val() == data.val()))"
           },
           "reviewedAt": {
-            ".validate": "!newData.exists() || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && newData.isNumber())"
+            ".validate": "!newData.exists() || (auth.uid == 'XwhIZU7DLGYGHd2S21e9lx91a0z1' && newData.isNumber())"
           },
           "$other": {
             ".validate": false
