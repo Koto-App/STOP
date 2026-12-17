@@ -1,0 +1,10 @@
+{
+  "name": "СТОП ТЕРРОРИСТЫ",
+  "short_name": "СТОП",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
+  "lang": "ru",
+  "icons": []
+}

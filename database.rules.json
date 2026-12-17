@@ -1,0 +1,39 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stop_terrorists": {
+      "reports": {
+        ".read": "auth != null && auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА'",
+        "$reportId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('submitterUid').val() == auth.uid) || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && data.exists() && newData.child('submitterUid').val() == data.child('submitterUid').val()))",
+          ".validate": "newData.hasChildren(['category','description','status','createdAt','submitterUid'])",
+          "category": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "place": {
+            ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100)"
+          },
+          "description": {
+            ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 3000"
+          },
+          "status": {
+            ".validate": "newData.isString() && (newData.val() == 'new' || newData.val() == 'reviewing' || newData.val() == 'closed')"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "submitterUid": {
+            ".validate": "newData.isString() && (newData.val() == auth.uid || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && data.exists() && newData.val() == data.val()))"
+          },
+          "reviewedAt": {
+            ".validate": "!newData.exists() || (auth.uid == 'ВСТАВЬ_UID_АДМИНИСТРАТОРА' && newData.isNumber())"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
